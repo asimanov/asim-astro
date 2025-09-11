@@ -14,9 +14,10 @@ const posts = (await getCollection('blog')).sort(
 
 <style>
 h3 {
-	--heading-underline-color: var(--set-color-base-inverse);
+	--heading-underline-color: var(--set-color-red);
 	position: relative;
 	margin-bottom: 26rem;
+	color: var(--set-color-blue);
 
 	&::after {
 		content: "";
@@ -51,7 +52,7 @@ h3 {
   justify-content: space-between;
 
   &:hover {
-	color: var(--set-color-yello);
+	color: var(--set-color-yellow);
   }
 }
 

@@ -52,11 +52,12 @@ function formatDate(date: Date) {
 
 .workdocs {
   order: 1;
-
-  	h4, h6 {
-		--heading-underline-color: var(--set-color-base-inverse);
+ 
+ 	h4, h6 {
+		--heading-underline-color: var(--set-color-red);
 		position: relative;
 		margin-bottom: 26rem;
+		color: var(--set-color-blue);
 
 		&::after {
 			content: "";
@@ -139,8 +140,8 @@ function formatDate(date: Date) {
 	</header>
 
 	<div class="workdocs-date-range">
-		<span><strong>Published:</strong> {formatDate(pubDate)}</span> |
-		<span><strong>Date range:</strong> {rangeDate ? formatRangeDate(rangeDate) : 'N/A'}</span>
+		<span><strong class="bsln-text--red">Published:</strong> {formatDate(pubDate)}</span> |
+		<span><strong class="bsln-text--red">Date range:</strong> {rangeDate ? formatRangeDate(rangeDate) : 'N/A'}</span>
 	</div>
 
 	<div class="workdocs-container">
