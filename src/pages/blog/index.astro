@@ -13,6 +13,23 @@ const posts = (await getCollection('blog')).sort(
 ---
 
 <style>
+h3 {
+	--heading-underline-color: var(--set-color-base-inverse);
+	position: relative;
+	margin-bottom: 26rem;
+
+	&::after {
+		content: "";
+		display: block;
+		width: 60rem;
+		height: 6rem;
+		background: var(--heading-underline-color);
+		position: absolute;
+		left: 0;
+		bottom: -10rem;
+	}
+}
+
 .entry-container {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -33,12 +50,8 @@ const posts = (await getCollection('blog')).sort(
   flex-direction: column;
   justify-content: space-between;
 
-  h5 {
-	color: var(--set-color-red);
-  }
-
   &:hover {
-	color: var(--set-color-red);
+	color: var(--set-color-yello);
   }
 }
 
@@ -103,12 +116,11 @@ h5 {
 				</div>
 
 				<main class="Main">
-					<Nav />
 
 					<header>
-						<div class="p-y-5 m-b-2" style="background: url(/assets/product/images/blog-bw-2.jpg) 50% no-repeat; background-size: cover; border-radius: 6rem;">
+						<div class="m-b-2">
 							
-							<h3 class="m-0 bsln-text--white" style="text-align: center;">My thoughts about things</h3>
+							<h3 class="m-0">Some thoughts about things</h3>
 			
 						</div>
 					</header> 
@@ -131,7 +143,7 @@ h5 {
 										</time>	
 									</p>
 
-									<h5>{post.data.title}</h5>
+									<h6>{post.data.title}</h6>
 									</div>
 
 									<div><p class="excerpt">{post.data.description}</p></div>

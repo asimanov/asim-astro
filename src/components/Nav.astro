@@ -22,11 +22,6 @@ const isActive = href === pathname || href === pathname.replace(/\/$/, '');
                     </HeaderLink>
                 </li>
                 <li>
-                    <HeaderLink href="/percept" class="navigation__link">
-                        <span>Percept</span>
-                    </HeaderLink>
-                </li>
-                <li>
                     <HeaderLink href="/blog" class="navigation__link">
                         <span>Blog</span>
                     </HeaderLink>
@@ -49,17 +44,19 @@ const isActive = href === pathname || href === pathname.replace(/\/$/, '');
 
 <style>
     .navigation {
-        /* background: rgba(0,0,0,0.1); */
-        /* box-shadow: none; */
         display: flex;
         flex-direction: column;
         width: 100%;
-        justify-content: space-between;
+        align-items: center;
+        padding-left: 20rem;
 
         a {
             border-width: 2rem;
-            /* font-weight: 700; */
+            border: none;
             font-family: var(--set-font-mono);
+            font-weight: 700;
+            color: var(--set-color-yellow);
+            font-size: 1em;
         }
     }
 
@@ -83,7 +80,6 @@ const isActive = href === pathname || href === pathname.replace(/\/$/, '');
     .navigation__content {
         display: flex;
         flex-direction: row;
-        justify-content: space-between; 
         width: 100%;
 
         ul {
@@ -92,7 +88,16 @@ const isActive = href === pathname || href === pathname.replace(/\/$/, '');
             list-style-type: none;
             width: 100%;
             padding: 0;
-            justify-content: space-between;
+            justify-content: flex-end;
+
+            li {
+                margin: 0;
+                padding-right: 2em;
+
+                &:last-child {
+                    padding-right: 0;
+                }
+            }
         }
     }
 </style>

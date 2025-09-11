@@ -35,7 +35,7 @@ function formatDate(date: Date) {
 <style>
 .workdocs-header {
 	border-radius: 6rem;
-	padding: 1em;
+	padding-bottom: 1em;
 }
 
 .workdocs-date-range {
@@ -123,23 +123,22 @@ function formatDate(date: Date) {
 					</div>
 	
 					<main class="Main">
-						<Nav />	
 
-	<header class="workdocs-header p-y-1" style="background: url(/assets/product/images/landing-hero-landscape.jpg) center center no-repeat; background-size: cover;">
+	<header class="workdocs-header">
 		
 		<div class="row">
 			<div class="col-2">
 				<img src="/Media/docs/docs-illu.svg">
 			</div>
 			<div class="col-10">
-				<h1 class="bsln-text--white">Completed tasks &amp; projects for the year of {title}.</h1>
-				<p class="bsln-text--white"><strong>The data was sourced from project &amp; task management software (ex: Trello); processed &amp; combined by robot 🤖; sanitized, condensed, &amp; reorganized by human 👨</strong></p>
+				<h1>Completed tasks &amp; projects for the year of {title}.</h1>
+				<p><strong>The data was sourced from project &amp; task management software (ex: Trello); processed &amp; combined by robot 🤖; sanitized, condensed, &amp; reorganized by human 👨</strong></p>
 			</div>
 		</div>
 		
 	</header>
 
-	<div class="workdocs-date-range p-t-1">
+	<div class="workdocs-date-range">
 		<span><strong>Published:</strong> {formatDate(pubDate)}</span> |
 		<span><strong>Date range:</strong> {rangeDate ? formatRangeDate(rangeDate) : 'N/A'}</span>
 	</div>

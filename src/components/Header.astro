@@ -1,28 +1,19 @@
 ---
 import HeaderLink from './HeaderLink.astro';
+import Nav from './Nav.astro';
 ---
 
 <style>
 .header {
 	display: flex;
 	flex-direction: row;
-	width: 250rem;
-	/* background: var(--set-color-base-black); */
-	/* padding: 10rem; */
-	margin-bottom: 32rem;
-	/* border-radius: 0 0 12rem 12rem; */
-	/* border: 4rem solid light-dark(transparent, var(--set-color-base-900)); */
-	/* border-top: 0; */
-
-	@media (max-width: 900px) {
-		margin-bottom: 0;
-	}
+	width: 100%;
+	margin-bottom: 40rem;
 }
 
 .header-logo-link {
     background-size: contain;
     background-repeat: no-repeat;
-	/* background-image: url('/assets/product/images/asim-dark.svg'); */
 }
 
 html.light-mode .header-logo-link {
@@ -36,6 +27,8 @@ html.dark-mode .header-logo-link {
 .header__brand {
 	height: auto;
 	width: auto;
+	display: flex;
+	align-items: center;
 }
 
 .header-logo-link {
@@ -50,10 +43,10 @@ html.dark-mode .header-logo-link {
     display: flex;
 	flex-direction: column;
 	align-items: center;
-	justify-content: space-around;
-    gap: 5rem; 
-	padding-left: 10rem;
-	width: 30rem;
+    gap: 10rem; 
+	padding: 0 10rem;
+	width: 50rem;
+	justify-content: center;
 }
 
 .navigation__color-scheme label {
@@ -63,9 +56,6 @@ html.dark-mode .header-logo-link {
     justify-content: center;
     width: 20rem; 
     height: 20rem; 
-    /* border: 2px solid transparent;
-    border-radius: 50%;
-    transition: border-color 0.1s ease-in-out, background-color 0.1s ease-in-out; */
 }
 
 .navigation__color-scheme label:hover {
@@ -109,5 +99,7 @@ html.dark-mode .header-logo-link {
 		<label><input name="color-scheme" type="radio" value="light"/><i class="fa-solid fa-sun-cloud"></i></label>
 		<label><input name="color-scheme" type="radio" value="dark"/><i class="fa-solid fa-moon-cloud"></i></label>
 	</div>
+
+	<Nav />
 	
 </header>

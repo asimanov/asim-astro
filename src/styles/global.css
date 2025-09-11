@@ -47,7 +47,7 @@
 } */
 
 a, a:link, a:visited {
-  --link-style-color: var(--set-color-purple);
+  --link-style-color: var(--set-color-yellow);
   -webkit-transform: translate3d(0, 0, 0);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -82,7 +82,7 @@ pre > code {
 }
 
 ::selection {
-	background: #205EA6;
+	background: #a68720;
 }
 
 /* Layout */
@@ -95,10 +95,10 @@ pre > code {
     --line-height-1: 1.6;
     --line-height-2: 1.5;
     --line-height-3: 1.4;
-    --page-max-inline: 1920;
-    --page-margin-mid: calc(((100/1920)*100)*1dvi);
-    --page-margin-min: calc((20/16)*16rem);
-    --page-margin-max: calc((100/16)*16rem);
+    --page-max-inline: 1000;
+    --page-margin-mid: calc(((100/1000)*100)*1dvi);
+    --page-margin-min: calc((10/16)*16rem);
+    --page-margin-max: calc((20/16)*16rem);
     --page-margin: clamp(var(--page-margin-min),var(--page-margin-mid),var(--page-margin-max));
     --page-max: calc((var(--page-max-inline)/16)*16rem);
 }
@@ -114,7 +114,7 @@ pre > code {
   margin: 0 auto;
   position: relative;
   overflow: hidden;
-  container: app / inline-size;
+  /* container: app / inline-size; */
 }
 
 .Article {
