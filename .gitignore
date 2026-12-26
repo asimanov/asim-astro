@@ -1,8 +1,5 @@
 # build output (the site only; the vendored Baseline build under src/styles is kept)
 /dist/
-# old compiled styles nothing imports
-src/styles/assets/product/dist/
-src/styles/assets/vds/dist/
 # generated types
 .astro/
 

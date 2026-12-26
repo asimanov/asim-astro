@@ -1,1 +1,16 @@
-/sitemap.xml   /sitemap-index.xml   301
+/sitemap.xml                 /sitemap-index.xml                              301
+
+# The year-by-year task lists left the site on 20261226
+/work/2022                   /work/                                          301
+/work/2022/                  /work/                                          301
+/work/2023                   /work/                                          301
+/work/2023/                  /work/                                          301
+/work/2024                   /work/                                          301
+/work/2024/                  /work/                                          301
+
+# Old addresses
+/2023                        /blog/kicking-off-2023-with-astro-build/        301
+/2023/                       /blog/kicking-off-2023-with-astro-build/        301
+/links                       /                                               301
+/links/                      /                                               301
+/Media/about/resume.pdf      /resume/                                        301

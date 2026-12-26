@@ -11,5 +11,9 @@ export default defineConfig({
 	compressHTML: true,
 	// Keep the remark/rehype markdown pipeline the posts were written against;
 	// the v7 default (Sätteri) changes dash and quote typography and heading ids.
-	markdown: { processor: unified() },
+	markdown: {
+		processor: unified(),
+		// Code blocks carry a light and a dark colour; site.css picks one by scheme.
+		shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' }, defaultColor: false },
+	},
 });

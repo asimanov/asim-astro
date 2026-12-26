@@ -1,0 +1,44 @@
+{
+  "notes": [
+    {
+      "title": "Moving valleyair.org to a CMS",
+      "kind": "Public site",
+      "years": "2022 to 2025",
+      "text": "The Valley Air District’s website held years of static pages, and every change to them went through the web team. I led the move to an enterprise content management system: research, planning, templates, training, migration and launch. We replaced the old site a section at a time, with both running side by side, and I recruited and trained editors in each department to bring their own content across. Departments now maintain their own pages, and the web team reviews and checks the work before it is published.",
+      "href": "https://www.valleyair.org"
+    },
+    {
+      "title": "Accessibility as a standing program",
+      "kind": "Program",
+      "years": "2017 to present",
+      "text": "When California passed AB 434, its web accessibility law for state agencies, I took WCAG AA as the standard for the District’s new public work. I put it where it would be hard to skip: in the design system, in the CMS templates, and in audits of new pages. Documents are the harder half, because a PDF carries its own structure and there are many people making them. That is the current work, ahead of the 2027 ADA deadline: better tools, guidance for the people who write the documents, and fewer PDFs where a web page would do."
+    },
+    {
+      "title": "AI tools for a government team",
+      "kind": "Tooling",
+      "years": "2026 to present",
+      "text": "Public agencies have good reasons to be careful with AI: records, privacy, and the public’s trust. I evaluated the options for the District’s ITS department, made the recommendation, and brought the tools in. I also wrote guidance on using them for programming, because a tool without agreed limits is a risk someone else inherits. The department works with them now, and tooling for the wider agency is under way."
+    },
+    {
+      "title": "Valley Air Design System",
+      "kind": "Design system",
+      "years": "2017 to present",
+      "text": "The District’s sites and applications are built by different people at different times, and they should read as one agency. I designed, wrote and documented one system to carry the District’s brand across all of them. An early version was much larger. I cut it down to a small layer that sits on top of common front-end frameworks, with AA contrast and type settled in advance. It is documented in the open, and it runs under the District’s website and its community site.",
+      "href": "https://valleyair.org/design-system"
+    },
+    {
+      "title": "Air quality services",
+      "kind": "Public services",
+      "years": "2014 to present",
+      "text": "People in the San Joaquin Valley check the District’s pages before they light a fire or send a kid out to play. I designed and built the public side of the daily forecast, wildfire information and Check Before You Burn, working with the District’s air quality analysts and developers. For the Rule 4901 registration of wood-burning devices, I put the questions about the fireplace ahead of the questions about its owner, so that adding a second one never breaks the flow. The pages answer one question first: what is the air doing today, and what may I do about it?",
+      "href": "https://valleyair.org/air-quality-information/daily-air-quality-forecast/"
+    },
+    {
+      "title": "Baseline",
+      "kind": "CSS library",
+      "years": "2019 to 2026",
+      "text": "Baseline is my own CSS library, formerly Variable Design System. I started it in 2019, when Sass modules arrived and gave me a reason to rethink how I structure a project. Every setting is a CSS custom property kept apart from the elements that use it, so a theme can change without touching a component. In 2026 I brought its build up to date, gave it a public repository and a page of its own, and released it under the MIT licence. It runs this site and Percept Index.",
+      "href": "https://baseline.antonsimanov.com/"
+    }
+  ]
+}

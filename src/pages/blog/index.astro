@@ -1,188 +1,55 @@
 ---
-import BaseHead from '../../components/BaseHead.astro';
-import Nav from '../../components/Nav.astro';
-import Header from '../../components/Header.astro';
-import Aside from '../../components/Aside.astro';
-import Footer from '../../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../../consts';
 import { getCollection } from 'astro:content';
+import Site from '../../layouts/Site.astro';
 
-const posts = (await getCollection('blog')).sort(
-	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-);
+const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const years = new Map<number, typeof posts>();
+for (const post of posts) {
+	const year = post.data.pubDate.getFullYear();
+	years.set(year, [...(years.get(year) ?? []), post]);
+}
+
+const first = posts[posts.length - 1].data.pubDate.getFullYear();
+const last = posts[0].data.pubDate;
+const closed = last.toLocaleDateString('en-us', { year: 'numeric', month: 'long' });
+const short = (date: Date) => date.toLocaleDateString('en-us', { month: 'short', day: 'numeric' });
 ---
 
-<!DOCTYPE html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<div class="App">
-			<div class="Layout">
+<Site title="Writing" description={`${posts.length} posts from ${first} to ${last.getFullYear()} on front-end work, Scrum, hardware and life. An archive, no longer updated.`}>
+	<header class="page-head">
+		<h1 class="page-head__title">Writing</h1>
+		<p class="page-head__lead">
+			An archive: {posts.length} posts from {first} to {last.getFullYear()}, on front-end work, Scrum, hardware and life. The last one went up in {closed}. They stay where they were, as they were.
+		</p>
+		<p class="page-head__lead">
+			What I write and draw now is at <a href="https://perceptindex.com">Percept Index</a>.
+		</p>
+	</header>
 
-				<div class="Masthead">
-					<Header />
-				</div>
-
-				<main class="Main">
-
-					<header>
-						<div class="m-b-2">
-							
-							<h3 class="m-0">Some thoughts about things</h3>
-			
-						</div>
-
-          
-						<div class="bsln-card bsln-card--hr m-b-1">
-						<div class="bsln-card__img-title" style="background-image:url(https://perceptindex.com/assets/product/images/percept/landing-full-20.jpg);">
-							<div class="p-y-2 p-x-1">
-								<h4 class="m-0">Percept Index</h4>
-							</div>
-						</div>
-				
-						<div class="bsln-card__body">
-							<p class="no-margin">While I still update this website and occasionally post to the Blog and the <a href="/work" title="Work">Work</a> sections, I primarily publish my writing and art on a nearly weekly basis at this location: <a href="https://perceptindex.com" title="Percept Index" target="_block">Percept Index</a> is a collection of meditation sessions, concepts, mental experiments, & experience accounts.</p>
-						</div>
-					
-						</div>
-         
-					</header> 
-
-					<div class="entry-container">
-		
-						{
-							posts.map((post) => (
-								
-								<a href={`/blog/${post.id}/`} class="entry bsln-card">
-
-									<div>	
-									<p>
-										<time class="font-size--xs">
-											{new Date(post.data.pubDate).toLocaleDateString('en-us', {
-												year: 'numeric',
-												month: 'numeric',
-												day: 'numeric',
-											})}
-										</time>	
-									</p>
-
-									<h6>{post.data.title}</h6>
-									</div>
-
-									<div><p class="excerpt">{post.data.description}</p></div>
-									
-								</a>
-							))
-						}
-						
-					</div>
-
-				</main>
-				
-				<div class="Aside">
-					
-					<Aside />
-
-				</div>
-
+	{[...years].map(([year, list]) => (
+		<section class="band" aria-labelledby={`y${year}`}>
+			<h2 class="band__label label" id={`y${year}`}>{year}</h2>
+			<div class="band__body">
+				<ul class="rows">
+					{list.map((post) => (
+						<li>
+							<a class="row" href={`/blog/${post.id}/`}>
+								<span class="row__title">{post.data.title}</span>
+								<time class="row__meta" datetime={post.data.pubDate.toISOString()}>{short(post.data.pubDate)}</time>
+								<span class="row__text row__text--clamp">{post.data.description}</span>
+							</a>
+						</li>
+					))}
+				</ul>
 			</div>
+		</section>
+	))}
 
-		<Footer />
-
+	<section class="band">
+		<h2 class="band__label label">Feed</h2>
+		<div class="band__body">
+			<p class="note note--flush">The <a href="/rss.xml">RSS feed</a> still lists every post.</p>
 		</div>
-
-	</body>
-</html>
-
-<style>
-h3 {
-	--heading-underline-color: var(--set-color-red);
-	position: relative;
-	margin-bottom: 26rem;
-	color: var(--set-color-blue);
-
-	&::after {
-		content: "";
-		display: block;
-		width: 60rem;
-		height: 6rem;
-		background: var(--heading-underline-color);
-		position: absolute;
-		left: 0;
-		bottom: -10rem;
-	}
-}
-
-.entry-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 20px;
-  margin: 0 -10rem;
-}
-
-.entry {
-  --card-box-shadow: none;
-	
-  padding: 8rem 10rem;
-  border-radius: 6px;
-  box-sizing: border-box;
-  border-bottom: none;
-  background: none;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-
-  &:hover {
-	color: var(--set-color-yellow);
-  }
-}
-
-time {
-	font-family: var(--set-font-mono);
-}
-
-.excerpt {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  text-wrap: balance;
-}
-
-h5 {
-	text-wrap: pretty;
-}
-
-.entry:first-child {
-  grid-column: 1 / -1; /* Span all columns */
-}
-
-.header h3 {
-	text-wrap: pretty;
-}
-
-@media (max-width: 900px) {
-  .entry-container {
-    gap: 10px;
-  }
-
-  .entry:first-child {
-    grid-column: 1 / -1; /* Ensure it spans all columns on smaller screens as well */
-  }
-}
-
-@media (max-width: 600px) {
-  .entry-container {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  .entry:first-child {
-    grid-column: 1 / -1; /* Ensure it spans all columns on very small screens as well */
-  }
-}
-</style>
+	</section>
+</Site>

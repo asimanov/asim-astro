@@ -1,0 +1,110 @@
+---
+// The resume as a page. tools/resume-pdf.mjs prints this page to public/anton-simanov-resume.pdf.
+import Site from '../layouts/Site.astro';
+import resume from '../data/resume.json';
+---
+
+<Site title="Résumé" description={resume.summary}>
+	<article class="cv">
+		<header class="cv__head">
+			<div>
+				<h1 class="cv__name">Anton Simanov</h1>
+				<p class="cv__role">Senior Web Specialist</p>
+			</div>
+			<ul class="cv__contact">
+				<li>Clovis, California</li>
+				<li><a href="mailto:anton.simanov@gmail.com">anton.simanov@gmail.com</a></li>
+				<li><a href="https://antonsimanov.com/">antonsimanov.com</a></li>
+				<li><a href="https://www.linkedin.com/in/antonsimanov/">linkedin.com/in/antonsimanov</a></li>
+			</ul>
+			<p class="cv__get"><a class="cv__button" href="/anton-simanov-resume.pdf">Download the PDF</a></p>
+		</header>
+
+		<section class="band" aria-labelledby="cv-summary">
+			<h2 class="band__label label" id="cv-summary">Summary</h2>
+			<div class="band__body">
+				<p class="cv__summary">{resume.summary}</p>
+				<ul class="cv__tags">
+					{resume.focus.map((item) => <li>{item}</li>)}
+				</ul>
+			</div>
+		</section>
+
+		<section class="band" aria-labelledby="cv-experience">
+			<h2 class="band__label label" id="cv-experience">Experience</h2>
+			<div class="band__body">
+				{resume.experience.map((job) => (
+					<div class="cv__job">
+						<h3 class="cv__title">{job.title}</h3>
+						<p class="cv__org">{job.org}{job.place ? `, ${job.place}` : ''}</p>
+						<p class="cv__dates">{job.start} to {job.end}</p>
+						<p class="cv__line">{job.summary}</p>
+						<ul class="cv__points">
+							{job.points.map((point) => <li>{point}</li>)}
+						</ul>
+					</div>
+				))}
+			</div>
+		</section>
+
+		<section class="band" aria-labelledby="cv-earlier">
+			<h2 class="band__label label" id="cv-earlier">Earlier and alongside</h2>
+			<div class="band__body">
+				{resume.earlier.map((job) => (
+					<div class="cv__job cv__job--short">
+						<h3 class="cv__title">{job.title}</h3>
+						<p class="cv__org">{job.org}</p>
+						<p class="cv__dates">{job.years}</p>
+						<p class="cv__line">{job.line}</p>
+					</div>
+				))}
+			</div>
+		</section>
+
+		<section class="band" aria-labelledby="cv-education">
+			<h2 class="band__label label" id="cv-education">Education</h2>
+			<div class="band__body">
+				{resume.education.map((item) => (
+					<div class="cv__job cv__job--short">
+						<h3 class="cv__title">{item.degree}</h3>
+						<p class="cv__org">{item.school}</p>
+						<p class="cv__dates">{item.years}</p>
+						{item.note && <p class="cv__line">{item.note}</p>}
+					</div>
+				))}
+			</div>
+		</section>
+
+		<section class="band" aria-labelledby="cv-certs">
+			<h2 class="band__label label" id="cv-certs">Certifications</h2>
+			<div class="band__body">
+				<ul class="cv__list">
+					{resume.certifications.map((item) => <li><strong>{item.name}</strong>, {item.issuer}, {item.year}</li>)}
+				</ul>
+			</div>
+		</section>
+
+		<section class="band" aria-labelledby="cv-recognition">
+			<h2 class="band__label label" id="cv-recognition">Recognition</h2>
+			<div class="band__body">
+				<ul class="cv__list">
+					{resume.recognition.map((item) => <li><strong>{item.name}</strong>, {item.org}, {item.year}{item.note ? `. ${item.note}.` : ''}</li>)}
+				</ul>
+			</div>
+		</section>
+
+		<section class="band" aria-labelledby="cv-skills">
+			<h2 class="band__label label" id="cv-skills">Skills</h2>
+			<div class="band__body">
+				<dl class="cv__skills">
+					{resume.skills.map((group) => (
+						<div>
+							<dt>{group.group}</dt>
+							<dd>{group.items.join(', ')}</dd>
+						</div>
+					))}
+				</dl>
+			</div>
+		</section>
+	</article>
+</Site>

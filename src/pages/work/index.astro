@@ -1,368 +1,109 @@
 ---
-import BaseHead from '../../components/BaseHead.astro';
-import Nav from '../../components/Nav.astro';
-import Header from '../../components/Header.astro';
-import Aside from '../../components/Aside.astro';
-import Footer from '../../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../../consts';
+import Site from '../../layouts/Site.astro';
+import work from '../../data/work.json';
 
-const { title, description, background, pubDate, updatedDate, heroImage } = Astro.props;
+// Public District work, in his own short descriptions. An entry without an address is retired.
+const district = [
+	{ title: 'Valley Air District', text: 'The District\u2019s public site, on an enterprise content management system.', href: 'https://www.valleyair.org' },
+	{ title: 'Community (AB 617)', text: 'San Joaquin Valley community engagement and protection.', href: 'https://community.valleyair.org' },
+	{ title: 'Daily Air Quality Forecast', text: 'The forecast the Valley checks each day.', href: 'https://valleyair.org/air-quality-information/daily-air-quality-forecast/' },
+	{ title: 'Check Before You Burn', text: 'Residential wood smoke reduction, and the daily burn status.', href: 'https://valleyair.org/air-quality-information/residential-wood-smoke-reduction-program/' },
+	{ title: 'Wildfire information', text: 'Wildfire prevention and response.', href: 'https://valleyair.org/air-quality-information/wildfire-information/' },
+	{ title: 'Rule 4901', text: 'The residential wood burning rule.', href: 'https://valleyair.org/rule4901' },
+	{ title: 'Grants and incentives', text: 'The District\u2019s grant programs.', href: 'https://valleyair.org/grants' },
+	{ title: 'Drive Clean in the San Joaquin', text: 'Repair, replace and rebate programs.', href: 'https://valleyair.org/grants/drive-clean-in-the-san-joaquin/' },
+	{ title: 'Valley Air App', text: 'The District\u2019s official app.', href: 'https://archive.valleyair.org/app/' },
+	{ title: 'RAAN', text: 'Real-time Air Advisory Network.', href: 'https://apps.valleyair.org/myRAAN/' },
+	{ title: 'WAAQS', text: 'Web-based Archived Air Quality System.', href: 'https://apps.valleyair.org/waaqs/' },
+	{ title: 'RWBHP', text: 'The Rule 4901 device inspection system.', href: 'https://apps.valleyair.org/RWBHP/' },
+	{ title: 'VW Mitigation Trust', text: 'Zero-emission transit, school and shuttle buses. Retired.' },
+	{ title: 'Healthy Air Living', text: 'The District\u2019s public outreach campaign. Retired.' },
+];
+
+const libraries = [
+	{ title: 'Baseline', text: 'A lightweight CSS library built on custom properties and Sass modules. Formerly Variable Design System.', href: 'https://baseline.antonsimanov.com/' },
+	{ title: 'Valley Air Design System', text: 'Extends the Air District brand to web applications and web content.', href: 'https://valleyair.org/design-system' },
+	{ title: 'Fabric', text: 'A dead simple one-page responsive framework with a couple of features.', href: 'https://simanov.dev/fabric/' },
+];
+
+const marks = [
+	{ file: 'asim', name: 'asim, personal mark', post: 'kicking-off-2023-with-astro-build' },
+	{ file: 'vwd', name: 'Valley Web Design', post: 'valley-web-design-illustration' },
+	{ file: 'otterdoit', name: 'Otterdoit', post: 'otterdoit' },
+	{ file: 'gof', name: 'Green Office Furnishings', post: 'green-office-furnishings' },
+	{ file: 'collecto', name: 'Collecto', post: 'collecto' },
+	{ file: 'jar', name: 'Johnson\u2019s Auto Repair' },
+	{ file: 'dfc', name: 'DeFehr Construction' },
+	{ file: 'fabric', name: 'Fabric' },
+	{ file: 'mustachebear', name: 'Mustache Bear' },
+	{ file: 'no12', name: 'No.12 Creative' },
+	{ file: 'ppress', name: 'Pixelnaut Press' },
+	{ file: 'trc', name: 'The Robot Cave' },
+];
 ---
 
-<!DOCTYPE html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} image={background || undefined} />
-	</head>
+<Site title="Work" description="Case notes from thirteen years of public-sector web work, the design systems underneath it, and twelve identity marks.">
+	<header class="page-head">
+		<h1 class="page-head__title">Work</h1>
+		<p class="page-head__lead">Most of what I do is for one public agency, and much of it is internal. These are notes on the parts that can be shown, with the libraries and the identity work beside them.</p>
+	</header>
 
-	<body>
-		<div class="App">
-			<div class="Layout">
-
-				<div class="Masthead">
-					<Header />
-				</div>
-
-				<main class="Main">
-
-					<div class="work-main">
-					
-						<h3 id="navDesignSystems">Annual Tasks & Projects</h3>
-
-						<ul class="workdocs-annual-nav">
-							<li><a href="/work/2024/" title="2024" class="bsln-button">2024</a></li>
-							<li><a href="/work/2023/" title="2023" class="bsln-button">2023</a></li>
-							<li><a href="/work/2022/" title="2022" class="bsln-button">2022</a></li>
-						</ul>
-						
-						<h3 id="navDesignSystems" class="m-t-3">Design Libraries &amp; Systems</h3>
-
-						<ul>
-							<li>
-								<p><strong>
-									<a href="https://simanov.dev/baseline" target="_blank" rel="noopener noreferrer" title="Baseline">Baseline</a>
-								</strong></p>
-								<p class="m-0 font-size--sm">A lightweight css library composed with CSS custom props & built with sass modules.</p>
-							</li>
-							
-							<li>
-								<p><strong>
-									<a href="https://simanov.dev/vds" target="_blank" rel="noopener noreferrer" title="Variable Design System">Variable Design System</a>
-								</strong></p>
-								<p class="m-0 font-size--sm">A lightweight design system composed with CSS custom props, built with sass modules, & configurable with JS.</p>
-							</li>
-
-							<li>
-								<p><strong>
-									<a href="https://valleyair.org/design-system" target="_blank" rel="noopener noreferrer" title="Valley Air Design System">Valley Air Design System</a>
-								</strong></p>
-								<p class="m-0 font-size--sm">Extends the Air District brand to web applications & web content.</p>
-							</li>
-
-							<li>
-								<p><strong>
-									<a href="https://simanov.dev/fabric/" target="_blank" rel="noopener noreferrer" title="Fabric">Fabric</a>
-								</strong></p>
-								<p class="m-0 font-size--sm">A dead simple one-page responsive framework with a couple features.</p>
-							</li>
-						</ul>
-				
-						<h3 id="navSJVAPCD" class="m-t-4">San Joaquin Valley Air Pollution Control District</h3>
-
-						<ul>
-							<li>
-								<p><strong>
-									<a href="https://www.valleyair.org" target="_blank" rel="noopener noreferrer" title="Valley Air District Contact Page">Valley Air District</a>
-								</strong></p>
-								<p class="m-0 font-size--sm">Implementing an enterprise CMS solution on Valley Air District website.</p>
-							</li>
-
-							<li>
-								<p><strong>
-									<a href="http://community.valleyair.org" target="_blank" rel="noopener noreferrer" title="San Joaquin Valley Community Engagement and Protection">Community (AB 617)</a>
-								</strong></p>
-								<p class="m-0 font-size--sm">San Joaquin Valley Community Engagement and Protection.</p>
-							</li>
-
-							<li>
-								<p><strong>
-									<a href="http://vwbusmoney.valleyair.org" target="_blank" rel="noopener noreferrer" title="VW Mitigation Trust | Bus Money">VW Mitigation Trust</a>
-								</strong></p>
-								<p class="m-0 font-size--sm">VW Mitigation Trust. Zero-Emission Transit, School, and Shuttle Buses</p>
-							</li>
-
-							<li>
-								<p><strong>
-									<a href="https://archive.valleyair.org/app/" target="_blank" rel="noopener noreferrer" title="Valley Air App">Valley Air App</a>
-								</strong></p>
-								<p class="m-0 font-size--sm">The official app of the San Joaquin Valley Air Pollution Control District.</p>
-							</li>
-
-							<li>
-								<p><strong>
-									<a href="https://valleyair.org/grants/drive-clean-in-the-san-joaquin/" target="_blank" rel="noopener noreferrer" title="Drive Clean in The San Joaquin">Drive Clean in The San Joaquin</a>
-								</strong></p>
-								<p class="m-0 font-size--sm">Drive Clean in The San Joaquin: Repair, Replace, Rebate programs.</p>
-							</li>
-
-							<li>
-								<p><strong>
-									<a href="https://valleyair.org/rule4901" target="_blank" rel="noopener noreferrer" title="Residential Wood Burning Rule 4901">Rule 4901</a>
-								</strong></p>
-								<p class="m-0 font-size--sm">Residential Wood Burning Rule 4901, "Check Before You Burn."</p>
-							</li>
-
-							<li>
-								<p><strong>
-									<a href="https://valleyair.org/air-quality-information/daily-air-quality-forecast/" target="_blank" rel="noopener noreferrer" title="AQA Services: Daily Air Quality Forecast">AQA Services</a>
-								</strong></p>
-								<p class="m-0 font-size--sm">AQA Services: Daily Air Quality Forecast</p>
-							</li>
-
-							<li>
-								<p><strong>
-									<a href="https://valleyair.org/air-quality-information/residential-wood-smoke-reduction-program/" target="_blank" rel="noopener noreferrer" title="AQA Services: Check Before You Burn">AQA Services</a>
-								</strong></p>
-								<p class="m-0 font-size--sm">AQA Services: Residential Wood Smoke Reduction Program</p>
-							</li>
-
-							<li>
-								<p><strong>
-									<a href="https://valleyair.org/air-quality-information/wildfire-information/" target="_blank" rel="noopener noreferrer" title="AQA Services: Wildfire Information">AQA Services</a>
-								</strong></p>
-								<p class="m-0 font-size--sm">AQA Services: Wildfire Prevention &amp; Response
-								</p>
-							</li>
-
-							<li>
-								<p><strong>
-									<a href="http://healthyairliving.com" target="_blank" rel="noopener noreferrer" title="Healthy Air Living">Healthy Air Living</a>
-								</strong></p>
-								<p class="m-0 font-size--sm">Make a change, get involved, spread the word and live a Healthy Air Life!</p>
-							</li>
-
-							<li>
-								<p><strong>
-									<a href="https://apps.valleyair.org/myRAAN/" target="_blank" rel="noopener noreferrer" title="RAAN - Real-time Air Advisory Network">RAAN</a>
-								</strong></p>
-								<p class="m-0 font-size--sm">RAAN - Real-time Air Advisory Network</p>
-							</li>
-
-							<li>
-								<p><strong>
-									<a href="https://apps.valleyair.org/waaqs/" target="_blank" rel="noopener noreferrer" title="WAAQs - Web-based Archived Air Quality System">WAAQs</a>
-								</strong></p>
-								<p class="m-0 font-size--sm">WAAQs - Web-based Archived Air Quality System</p>
-							</li>
-
-							<li>
-								<p><strong>
-									<a href="https://apps.valleyair.org/RWBHP/" target="_blank" rel="noopener noreferrer" title="4901 Device Inspection System">RWBHP</a>
-								</strong></p>
-								<p class="m-0 font-size--sm">4901 Device Inspection System</p>
-							</li>
-
-							<li>
-								<p><strong>
-									<a href="https://valleyair.org/grants" target="_blank" rel="noopener noreferrer" title="Grants and Incentives">Grants</a>
-								</strong></p>
-								<p class="m-0 font-size--sm">Grants &amp; Incentives</p>
-							</li>
-						</ul>
-
-						<h3 id="navIdentity" class="m-t-4">Identity</h3>
-		
-						<div class="row">
-
-							<div class="col-xs-12 col-sm-6 col-md-4">
-								<div class="bsln-card m-b-2 p-t-1 justify-content-center bsln-bg--black bsln-bg--black">
-									<img src="/assets/product/images/work/cards/identity/asim.svg" alt="ASIM">
-
-									<div class="bsln-card__body bsln-bg--black bsln-text--white">
-										<p class="m-0 font-size--xs text-align--center">Personal Brand</p>
-									</div>
-		
-									<div class="bsln-card__footer vds-bg--base justify-content-center">
-										<a href="/blog/kicking-off-2023-with-astro-build" class="bsln-button bsln-button--outlined bsln-button--sm m-0" title="Collecto"><i class="far fa-search"></i> case study</a>
-									</div>
-		
-								</div>
-							</div>
-		
-							<div class="col-xs-12 col-sm-6 col-md-4">
-								<div class="bsln-card m-b-2 p-t-1 justify-content-center bsln-bg--black">
-									<img src="/assets/product/images/work/cards/identity/vwd.svg" alt="Valley Web Design">
-		
-									<div class="bsln-card__body bsln-bg--black bsln-text--white">
-										<p class="m-0 font-size--xs text-align--center">Valley Web Design</p>
-									</div>
-		
-									<div class="bsln-card__footer vds-bg--base justify-content-center">
-										<a href="/blog/valley-web-design-illustration" class="bsln-button bsln-button--outlined bsln-button--sm m-0" title="Valley Web Design"><i class="far fa-search"></i> case study</a>
-									</div>
-								</div>
-							</div>
-							
-							<div class="col-xs-12 col-sm-6 col-md-4">
-								<div class="bsln-card m-b-2 p-t-1 justify-content-center bsln-bg--black">
-									<img src="/assets/product/images/work/cards/identity/otterdoit.svg" alt="Otterdoit">
-		
-									<div class="bsln-card__body bsln-bg--black bsln-text--white">
-										<p class="m-0 font-size--xs text-align--center">Otterdoit</p>
-									</div>
-		
-									<div class="bsln-card__footer vds-bg--base justify-content-center">
-										<a href="/blog/otterdoit" class="bsln-button bsln-button--outlined bsln-button--sm m-0" title="Otterdoit"><i class="far fa-search"></i> case study</a>
-									</div>
-								</div>
-							</div>
-							
-							<div class="col-xs-12 col-sm-6 col-md-4">
-								<div class="bsln-card m-b-2 p-t-1 justify-content-center bsln-bg--black">
-									<img src="/assets/product/images/work/cards/identity/gof.svg" alt="Green Office Furnishings">
-		
-									<div class="bsln-card__body bsln-bg--black bsln-text--white">
-										<p class="m-0 font-size--xs text-align--center">Green Office Furnishings</p>
-									</div>
-		
-									<div class="bsln-card__footer vds-bg--base justify-content-center">
-										<a href="/blog/green-office-furnishings" class="bsln-button bsln-button--outlined bsln-button--sm m-0" title="Green Office Furnishings"><i class="far fa-search"></i> case study</a>
-									</div>
-								</div>
-							</div>
-		
-							<div class="col-xs-12 col-sm-6 col-md-4">
-								<div class="bsln-card m-b-2 p-t-1 justify-content-center bsln-bg--black">
-									<img src="/assets/product/images/work/cards/identity/collecto.svg" alt="Collecto">
-		
-									<div class="bsln-card__body bsln-bg--black bsln-text--white">
-										<p class="m-0 font-size--xs text-align--center">Collecto</p>
-									</div>
-		
-									<div class="bsln-card__footer vds-bg--base justify-content-center">
-										<a href="/blog/collecto" class="bsln-button bsln-button--outlined bsln-button--sm m-0" title="Collecto"><i class="far fa-search"></i> case study</a>
-									</div>
-								</div>
-							</div>
-		
-							<div class="col-xs-12 col-sm-6 col-md-4">
-								<div class="bsln-card m-b-2 p-t-1 justify-content-center bsln-bg--black">
-									<img src="/assets/product/images/work/cards/identity/jar.svg" alt="Johnson's Auto Repair">
-		
-									<div class="bsln-card__footer vds-bg--base justify-content-center m-t-1">
-										<p class="m-0 font-size--xs vds-text--white text-align--center">Johnson's Auto Repair</p>
-									</div>
-								</div>
-							</div>
-		
-							<div class="col-xs-12 col-sm-6 col-md-4">
-								<div class="bsln-card m-b-2 p-t-1 justify-content-center bsln-bg--black">
-									<img src="/assets/product/images/work/cards/identity/dfc.svg" alt="DeFehr Construction">
-		
-									<div class="bsln-card__footer vds-bg--base justify-content-center m-t-1">
-										<p class="m-0 font-size--xs vds-text--white text-align--center">DeFehr Construction</p>
-									</div>
-								</div>
-							</div>
-		
-							<div class="col-xs-12 col-sm-6 col-md-4">
-								<div class="bsln-card m-b-2 p-t-1 justify-content-center bsln-bg--black">
-									<img src="/assets/product/images/work/cards/identity/fabric.svg" alt="Fabric">
-		
-									<div class="bsln-card__footer vds-bg--base justify-content-center m-t-1">
-										<p class="m-0 font-size--xs vds-text--white text-align--center">Fabric</p>
-									</div>
-								</div>
-							</div>
-		
-							<div class="col-xs-12 col-sm-6 col-md-4">
-								<div class="bsln-card m-b-2 p-t-1 justify-content-center bsln-bg--black">
-									<img src="/assets/product/images/work/cards/identity/mustachebear.svg" alt="Mustache Bear">
-		
-									<div class="bsln-card__footer vds-bg--base justify-content-center m-t-1">
-										<p class="m-0 font-size--xs vds-text--white text-align--center">Mustache Bear</p>
-									</div>
-								</div>
-							</div>
-		
-							<div class="col-xs-12 col-sm-6 col-md-4">
-								<div class="bsln-card m-b-2 p-t-1 justify-content-center bsln-bg--black">
-									<img src="/assets/product/images/work/cards/identity/no12.svg" alt="NoTwelve">
-		
-									<div class="bsln-card__footer vds-bg--base justify-content-center m-t-1">
-										<p class="m-0 font-size--xs vds-text--white text-align--center">NoTwelve</p>
-									</div>
-								</div>
-							</div>
-		
-							<div class="col-xs-12 col-sm-6 col-md-4">
-								<div class="bsln-card m-b-2 p-t-1 justify-content-center bsln-bg--black">
-									<img src="/assets/product/images/work/cards/identity/ppress.svg" alt="Pixelnaut Press">
-		
-									<div class="bsln-card__footer vds-bg--base justify-content-center m-t-1">
-										<p class="m-0 font-size--xs vds-text--white text-align--center">Pixelnaut Press</p>
-									</div>
-								</div>
-							</div>
-		
-							<div class="col-xs-12 col-sm-6 col-md-4">
-								<div class="bsln-card m-b-2 p-t-1 justify-content-center bsln-bg--black">
-									<img src="/assets/product/images/work/cards/identity/trc.svg" alt="The Robot Cave">
-		
-									<div class="bsln-card__footer vds-bg--base justify-content-center m-t-1">
-										<p class="m-0 font-size--xs vds-text--white text-align--center">The Robot Cave</p>
-									</div>
-								</div>
-							</div>
-						</div>
-
-					</div>
-
-				</main>
-							
-				<div class="Aside">
-					
-					<Aside />
-
-				</div>
-
-			</div>
-
-			<Footer />
-
+	<section class="band" aria-labelledby="notes">
+		<h2 class="band__label label" id="notes">Case notes</h2>
+		<div class="band__body notes">
+			{work.notes.map((note) => (
+				<article class="case">
+					<p class="label">{note.kind} / {note.years}</p>
+					<h3 class="case__title">{note.title}</h3>
+					<p class="case__text">{note.text}</p>
+					{note.href && <p class="more"><a href={note.href}>{new URL(note.href).hostname.replace(/^www\./, '')}</a></p>}
+				</article>
+			))}
 		</div>
+	</section>
 
-	</body>
-</html>
+	<section class="band" aria-labelledby="district">
+		<h2 class="band__label label" id="district">Valley Air District</h2>
+		<div class="band__body">
+			<ul class="index">
+				{district.map((item) => (
+					<li>
+						{item.href ? <a href={item.href}>{item.title}</a> : <span class="index__name">{item.title}</span>}
+						<span class="index__text">{item.text}</span>
+					</li>
+				))}
+			</ul>
+		</div>
+	</section>
 
-<style>
-	.work-main {
-		h3 {
-			--heading-underline-color: var(--set-color-red);
-			position: relative;
-			margin-bottom: 26rem;
-			color: var(--set-color-blue);
+	<section class="band" aria-labelledby="libraries">
+		<h2 class="band__label label" id="libraries">Libraries and systems</h2>
+		<div class="band__body">
+			<ul class="index">
+				{libraries.map((item) => (
+					<li>
+						<a href={item.href}>{item.title}</a>
+						<span class="index__text">{item.text}</span>
+					</li>
+				))}
+			</ul>
+		</div>
+	</section>
 
-			&::after {
-				content: "";
-				display: block;
-				width: 60rem;
-				height: 6rem;
-				background: var(--heading-underline-color);
-				position: absolute;
-				left: 0;
-				bottom: -10rem;
-			}
-		}
-	}
-
-	.workdocs-annual-nav {
-		list-style-type: none;
-		margin: 0;
-		padding: 0;
-		
-		li {
-			display: inline-block;
-		}
-	}
-</style>
+	<section class="band" aria-labelledby="identity">
+		<h2 class="band__label label" id="identity">Identity</h2>
+		<div class="band__body">
+			<ul class="marks marks--named">
+				{marks.map((mark) => (
+					<li>
+						<span class="mark" role="img" aria-label={`${mark.name} mark`} style={`--mark: url(/assets/product/images/work/cards/identity/${mark.file}.svg)`}></span>
+						<span class="marks__name">
+							{mark.post ? <a href={`/blog/${mark.post}/`}>{mark.name}</a> : mark.name}
+						</span>
+					</li>
+				))}
+			</ul>
+			<p class="note">Twelve marks, 2011 to 2022. The linked ones have a short write-up in the archive.</p>
+		</div>
+	</section>
+</Site>

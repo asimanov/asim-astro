@@ -1,4 +1,2 @@
-# Files Cloudflare must not publish. Cloudflare refuses any file over 25 MiB,
-# and nothing on the site links to these.
-assets/product/images/5CDF5D7*.jpg
+# Files Cloudflare must not publish.
 *.psd

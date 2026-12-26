@@ -1,0 +1,30 @@
+---
+// One post from the writing archive.
+import type { CollectionEntry } from 'astro:content';
+import Site from './Site.astro';
+
+type Props = CollectionEntry<'blog'>['data'];
+
+const { title, description, pubDate, updatedDate } = Astro.props;
+const long = (date: Date) => date.toLocaleDateString('en-us', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<Site title={title} description={description}>
+	<article class="post">
+		<header class="post__head">
+			<p class="label"><a href="/blog/">Writing</a> / <time datetime={pubDate.toISOString()}>{long(pubDate)}</time></p>
+			<h1 class="post__title">{title}</h1>
+			<p class="post__note">
+				From the archive. Written in {pubDate.getFullYear()}{updatedDate ? `, last edited in ${updatedDate.getFullYear()}` : ''}, and left as it was: links and advice may have aged.
+			</p>
+		</header>
+
+		<div class="prose">
+			<slot />
+		</div>
+
+		<footer class="post__foot">
+			<p class="more"><a href="/blog/">All writing</a></p>
+		</footer>
+	</article>
+</Site>

@@ -1,53 +1,61 @@
 ---
-import Layout from '../layouts/About.astro';
+import Site from '../layouts/Site.astro';
+import { Image } from 'astro:assets';
+import about from '../data/about.json';
+import portrait from '../assets/anton-simanov.jpg';
 ---
 
-<Layout
-	title="About"
-	description="I am currently employed as an Air Quality Education Web Specialist at the San Joaquin Valley Air Pollution Control District. My focus is in designing, developing, and managing public facing and internal government websites and web applications."
-	pubDate={new Date('August 08 2021')}
-	heroImage="/blog-placeholder-about.jpg"
->
+<Site title="About" description={about.lead}>
+	<header class="page-head page-head--portrait">
+		<div>
+			<h1 class="page-head__title">About</h1>
+			<p class="page-head__lead">{about.lead}</p>
+		</div>
+		<Image class="portrait" src={portrait} alt="Anton Simanov, bald with a moustache, in a navy suit and a brown plaid tie" width={220} height={220} densities={[1, 2]} quality={82} loading="eager" />
+	</header>
 
-<style>
-h3 {
---heading-underline-color: var(--set-color-red);
-position: relative;
-margin-bottom: 26rem;
-color: var(--set-color-blue);
+	<section class="band" aria-labelledby="now">
+		<h2 class="band__label label" id="now">Now <span class="label__date">December 2026</span></h2>
+		<div class="band__body">
+			<ul class="plain">
+				{about.now.map((line) => <li>{line}</li>)}
+			</ul>
+		</div>
+	</section>
 
-	&::after {
-		content: "";
-		display: block;
-		width: 60rem;
-		height: 6rem;
-		background: var(--heading-underline-color);
-		position: absolute;
-		left: 0;
-		bottom: -10rem;
-	}
-}
-</style>
+	<section class="band" aria-labelledby="story">
+		<h2 class="band__label label" id="story">Background</h2>
+		<div class="band__body prose prose--page">
+			{about.paragraphs.map((text) => <p>{text}</p>)}
+		</div>
+	</section>
 
-<div class="p-b-2">
+	<section class="band" aria-labelledby="outside">
+		<h2 class="band__label label" id="outside">Outside work</h2>
+		<div class="band__body prose prose--page">
+			<p>{about.outside}</p>
+			<p class="more"><a href="https://perceptindex.com">Percept Index</a></p>
+		</div>
+	</section>
 
-<h3>About Me</h3>
+	<section class="band" aria-labelledby="resume">
+		<h2 class="band__label label" id="resume">R&eacute;sum&eacute;</h2>
+		<div class="band__body">
+			<ul class="reach">
+				<li><a href="/resume/">Read it here</a></li>
+				<li><a href="/anton-simanov-resume.pdf">Download the PDF</a></li>
+			</ul>
+		</div>
+	</section>
 
-<p class="p-b-1">My name is Anton Simanov. I am a father, project manager, web designer, front-end developer, life-time UX apprentice, novice farmer, hardware enthusiast and research advocate out of Central California. I can feel pixels growing out of my mustache.</p>
-
-<p class="p-b-2">Visual communication is one of the most important parts of humanity that will never cease to amaze me. I study and follow project management practices and Agile frameworks in constant pursuit of a better way to work with people.</p>
-
-<h3>My Current Focus</h3>
-
-<p><strong>I am currently employed as Senior Web Specialist at the San Joaquin Valley Air Pollution Control District.</strong></p>
-
-<p><strong>My focus as a Senior Web Specialist:</strong></p>
-
-<blockquote><p>Organizes, manages, and performs complex web programming and design for public and internal online District assets such as websites, content management systems, and applications in support of District operations. Works at a lead level and as a technical specialist, assigning, directing, and reviewing the work of Web Specialists and related staff. Provides guidance and executes a wide range of programming, design, and analysis tasks, demonstrating full competency in these areas.</p></blockquote>
-
-<div>
-	<a href="/work" class="vds-button vds-button--secondary" title="view my work">view my work</a> <a href="/Media/about/resume.pdf" class="vds-button vds-button--primary" title="view my resume" target="_blank">view my resume</a>
-</div>
-
-</div>
-</Layout>
+	<section class="band" aria-labelledby="reach">
+		<h2 class="band__label label" id="reach">Reach me</h2>
+		<div class="band__body">
+			<ul class="reach">
+				<li><a href="mailto:anton.simanov@gmail.com">anton.simanov@gmail.com</a></li>
+				<li><a href="https://www.linkedin.com/in/antonsimanov/">LinkedIn</a></li>
+				<li><a href="https://github.com/asimanov">GitHub</a></li>
+			</ul>
+		</div>
+	</section>
+</Site>

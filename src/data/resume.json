@@ -1,0 +1,143 @@
+{
+  "summary": "Senior Web Specialist leading web work for a public agency in California’s Central Valley: planning projects, directing and reviewing the work, and setting the design and accessibility standards it is held to. I have spent more than thirteen years in public service, on a base of graphic design and front-end development. My work now is mostly project management, accessibility and bringing AI tools to the people who can use them.",
+  "focus": [
+    "Project and product leadership",
+    "Working across departments",
+    "Design direction",
+    "Accessibility programs",
+    "AI tooling for teams",
+    "Design systems",
+    "Content management platforms",
+    "Training and documentation"
+  ],
+  "experience": [
+    {
+      "title": "Senior Web Specialist",
+      "org": "San Joaquin Valley Air Pollution Control District",
+      "place": "Fresno, California (hybrid)",
+      "start": "Jul 2023",
+      "end": "Present",
+      "summary": "Working lead for the District’s public websites, content management system and design system: I plan the work, assign it and review it.",
+      "points": [
+        "Led the move of valleyair.org from a static site to an enterprise content management system, launched in 2025.",
+        "Recruited and trained editors in departments across the agency, so each one maintains its own content.",
+        "Planned and ran a major platform upgrade of the content management system in 2026.",
+        "Took on the accessibility program for public documents ahead of the 2027 ADA deadline.",
+        "Brought AI tooling to the ITS department; work on tooling for the wider agency is under way."
+      ]
+    },
+    {
+      "title": "Air Quality Education Web Specialist",
+      "org": "San Joaquin Valley Air Pollution Control District",
+      "place": "Fresno, California",
+      "start": "Apr 2013",
+      "end": "Jul 2023",
+      "summary": "Designed, built and managed public and internal websites and web applications for the District’s outreach and communications work.",
+      "points": [
+        "Created and documented the Valley Air Design System, designed to WCAG AA and shared with the District’s developers.",
+        "Designed and built public pages for the daily air quality forecast, wildfire information, Check Before You Burn and grants.",
+        "Designed the public registration for wood-burning devices under Rule 4901 and built its front end.",
+        "Worked with IT on the Valley Air App, the Real-time Air Advisory Network (RAAN) and the AB 617 community site.",
+        "Introduced project management tools and methods to the web work, and trained editors and IT staff on the CMS."
+      ]
+    },
+    {
+      "title": "Designer / Partner",
+      "org": "No.12 Creative",
+      "place": "",
+      "start": "May 2012",
+      "end": "Mar 2015",
+      "summary": "Creative lead and main client contact at a small creative agency.",
+      "points": [
+        "Gathered and prioritized requirements with clients and represented the company.",
+        "Directed and produced web design, identity design and copywriting.",
+        "Delivered the front-end development for client sites."
+      ]
+    },
+    {
+      "title": "Co-Founder",
+      "org": "Pixelnaut Press",
+      "place": "",
+      "start": "2013",
+      "end": "2014",
+      "summary": "Creative lead of an online publication on design and web development.",
+      "points": [
+        "Set the vision and design of the brand, and built the front end of the site.",
+        "Managed a team of writers and wrote for the publication.",
+        "Handled outreach and communications."
+      ]
+    }
+  ],
+  "earlier": [
+    {
+      "title": "Board Member",
+      "org": "SJVAPCD Employees Association",
+      "years": "2015 to 2020",
+      "line": "Administration Representative for the association that represents the General and Supervisory bargaining units."
+    },
+    {
+      "title": "Intern / Contractor",
+      "org": "Hundred10 Design",
+      "years": "2011",
+      "line": "Web and identity design as an intern, then illustration for an online project as a contractor."
+    },
+    {
+      "title": "In-house Graphic Designer and Assistant Manager",
+      "org": "Posh Fresno",
+      "years": "2006 to 2013",
+      "line": "Produced all advertising artwork, and scheduled and directed a small retail team."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Fine Arts, Graphic Design",
+      "school": "California State University, Fresno",
+      "years": "2007 to 2011",
+      "note": "Magna cum laude"
+    }
+  ],
+  "certifications": [
+    { "name": "Certified ScrumMaster (CSM)", "issuer": "Scrum Alliance", "year": "2023" },
+    { "name": "Certified Scrum Product Owner (CSPO)", "issuer": "Scrum Alliance", "year": "2023" },
+    { "name": "Accessible PDF", "issuer": "CSTI", "year": "2023" },
+    { "name": "Accessible Office Documents", "issuer": "CSTI", "year": "2023" }
+  ],
+  "recognition": [
+    {
+      "name": "STAR of the Year",
+      "org": "San Joaquin Valley Air Pollution Control District",
+      "year": "2026",
+      "note": "The District’s Employee of the Year award, for ITS"
+    },
+    {
+      "name": "STAR of the Year",
+      "org": "San Joaquin Valley Air Pollution Control District",
+      "year": "2015",
+      "note": "The District’s Employee of the Year award, for the Administrative Services Department"
+    },
+    {
+      "name": "Award of Excellence, Interactive Multimedia",
+      "org": "California State University, Fresno",
+      "year": "2011",
+      "note": ""
+    }
+  ],
+  "skills": [
+    {
+      "group": "Leadership and delivery",
+      "items": ["Project management", "Scrum", "Planning and estimating", "Release management", "Status reporting", "Staff training", "Technical writing"]
+    },
+    {
+      "group": "Accessibility and standards",
+      "items": ["WCAG 2 AA", "ADA and Section 508", "Accessible PDF and Office documents", "Accessibility audits", "Plain HTML structure"]
+    },
+    {
+      "group": "Design",
+      "items": ["Design systems", "User experience and interface design", "Site navigation and content structure", "Identity design", "Illustration", "Figma", "Adobe Creative Suite"]
+    },
+    {
+      "group": "Front end and platforms",
+      "items": ["HTML", "CSS and Sass", "JavaScript", "Umbraco CMS", "C# Razor", "Astro", "Git and GitLab CI", "Cloudflare", "Web analytics", "AI-assisted development"]
+    }
+  ]
+}

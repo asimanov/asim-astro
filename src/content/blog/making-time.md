@@ -29,4 +29,4 @@ If something which you love is that important to you, you *will* make time, like
 
 ![](/Media/blog/mt01.jpg)
 
-Thanks for reading, until I write stuff &amp; things again, <a href="/user/pages/02.blog/32.making-time/catch-you-on-the-flip-side.gif" target="_blank">I'll catch you on the flip side.</a>
+Thanks for reading, until I write stuff &amp; things again, <a href="/Media/blog/catch-you-on-the-flip-side.gif" target="_blank">I'll catch you on the flip side.</a>
