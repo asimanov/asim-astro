@@ -6,7 +6,7 @@ import Header from '../components/Header.astro';
 import Aside from '../components/Aside.astro';
 import Footer from '../components/Footer.astro';
 
-type Props = CollectionEntry<'percept'>['data'];
+type Props = { title: string; description: string; pubDate: Date; updatedDate?: Date; author?: string; tags?: string; background?: string };
 
 const { title, description, pubDate, updatedDate, author, tags, background } = Astro.props;
 ---
@@ -157,5 +157,7 @@ const { title, description, pubDate, updatedDate, author, tags, background } = A
 
 		</div>
 			
+	</main>
+
 	</body>
 </html>

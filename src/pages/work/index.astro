@@ -9,38 +9,6 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../../consts';
 const { title, description, background, pubDate, updatedDate, heroImage } = Astro.props;
 ---
 
-<style>
-	.work-main {
-		h3 {
-			--heading-underline-color: var(--set-color-red);
-			position: relative;
-			margin-bottom: 26rem;
-			color: var(--set-color-blue);
-
-			&::after {
-				content: "";
-				display: block;
-				width: 60rem;
-				height: 6rem;
-				background: var(--heading-underline-color);
-				position: absolute;
-				left: 0;
-				bottom: -10rem;
-			}
-		}
-	}
-
-	.workdocs-annual-nav {
-		list-style-type: none;
-		margin: 0;
-		padding: 0;
-		
-		li {
-			display: inline-block;
-		}
-	}
-</style>
-
 <!DOCTYPE html>
 <html lang="en">
 	<head>
@@ -366,3 +334,35 @@ const { title, description, background, pubDate, updatedDate, heroImage } = Astr
 
 	</body>
 </html>
+
+<style>
+	.work-main {
+		h3 {
+			--heading-underline-color: var(--set-color-red);
+			position: relative;
+			margin-bottom: 26rem;
+			color: var(--set-color-blue);
+
+			&::after {
+				content: "";
+				display: block;
+				width: 60rem;
+				height: 6rem;
+				background: var(--heading-underline-color);
+				position: absolute;
+				left: 0;
+				bottom: -10rem;
+			}
+		}
+	}
+
+	.workdocs-annual-nav {
+		list-style-type: none;
+		margin: 0;
+		padding: 0;
+		
+		li {
+			display: inline-block;
+		}
+	}
+</style>

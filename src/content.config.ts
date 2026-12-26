@@ -1,7 +1,9 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 const blog = defineCollection({
-	type: 'content',
+	loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
 	// Type-check frontmatter using a schema
 	schema: z.object({
 		title: z.string(),
@@ -18,7 +20,7 @@ const blog = defineCollection({
 });
 
 const workdocs = defineCollection({
-	type: 'content',
+	loader: glob({ base: './src/content/workdocs', pattern: '**/*.{md,mdx}' }),
 	// Type-check frontmatter using a schema
 	schema: z.object({
 		title: z.string(),
@@ -33,7 +35,7 @@ const workdocs = defineCollection({
 				return { start, end };
 			})
 			.refine((range) => range.start <= range.end, {
-				message: 'Start date must be before or equal to end date',
+				error: 'Start date must be before or equal to end date',
 			})
 			.optional(),
 		heroImage: z.string().optional(),
@@ -42,19 +44,4 @@ const workdocs = defineCollection({
 	}),
 });
 
-const percept = defineCollection({
-	type: 'content',
-	// Type-check frontmatter using a schema
-	schema: z.object({
-		title: z.string(),
-		description: z.string(),
-		// Transform string to Date object
-		pubDate: z.coerce.date(),
-		updatedDate: z.coerce.date().optional(),
-		author: z.string().optional(),
-		tags: z.string().optional(),
-		background: z.string().optional(),
-	}),
-});
-
-export const collections = { blog, workdocs, percept };
+export const collections = { blog, workdocs };
