@@ -1,123 +1,138 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Nav from '../components/Nav.astro';
-import Header from '../components/Header.astro';
-import Aside from '../components/Aside.astro';
-import Footer from '../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import Site from '../layouts/Site.astro';
+
+const work = [
+	{
+		title: 'valleyair.org',
+		href: 'https://www.valleyair.org',
+		meta: 'Public site',
+		text: 'The Valley Air District\u2019s public site, moved onto an enterprise content management system and kept running since.',
+	},
+	{
+		title: 'Valley Air Design System',
+		href: 'https://valleyair.org/design-system',
+		meta: 'Design system',
+		text: 'The District\u2019s brand, extended to its web applications and web content.',
+	},
+	{
+		title: 'Air quality services',
+		href: 'https://valleyair.org/air-quality-information/daily-air-quality-forecast/',
+		meta: 'Public services',
+		text: 'The daily forecast, wildfire information and Check Before You Burn status for the San Joaquin Valley.',
+	},
+	{
+		title: 'Baseline',
+		href: 'https://baseline.antonsimanov.com/',
+		meta: 'CSS library',
+		text: 'My own lightweight CSS library, built on custom properties and Sass modules. This site runs on it.',
+	},
+];
+
+const marks = [
+	{ file: 'vwd', name: 'Valley Web Design' },
+	{ file: 'otterdoit', name: 'Otterdoit' },
+	{ file: 'gof', name: 'Green Office Furnishings' },
+	{ file: 'collecto', name: 'Collecto' },
+	{ file: 'no12', name: 'No.12 Creative' },
+	{ file: 'trc', name: 'The Robot Cave' },
+];
 ---
 
-<!DOCTYPE html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
+<Site>
+	<section class="hero">
+		<h1 class="hero__name"><span class="hero__guide" aria-hidden="true"><span class="hero__line"><b>Clovis, California</b></span></span>Anton Simanov<span class="hero__bar" aria-hidden="true"></span></h1>
 
-	<body>
-		<div class="App">
-			<div class="Layout">
+		<p class="hero__lead">I design, build and lead web work for the public sector: the sites people open to check their air, the applications behind them, and the design systems underneath.</p>
+		<p class="hero__lead">Senior Web Specialist at the San Joaquin Valley Air Pollution Control District, in California&rsquo;s Central Valley.</p>
 
-				<div class="Masthead">
-					<Header />
-				</div>
+		<dl class="facts">
+			<div><dt>Role</dt><dd>Senior Web Specialist</dd></div>
+			<div><dt>With</dt><dd>Valley Air District, since 2013</dd></div>
+			<div><dt>On the web</dt><dd>Since 2006</dd></div>
+			<div><dt>Certified</dt><dd>CSM, CSPO</dd></div>
+		</dl>
+	</section>
 
-				<main class="Main">
-					
-
-					<!-- Hi! -->
-					<section>
-						<div class="container">
-							<div class="row">
-								<div class="col-12">
-									<span><strong>Hi, I'm Anton Simanov!</strong> 👋🏻 </span>
-					
-									<h1 class="p-y-1 bsln-text--blue">Senior Web Specialist from the San Joaquin Valley <i class="fad fa-flag-usa bsln-text--red"></i></h1>
-					
-									<p>I specialize in design, development, and management of government and public sector websites and applications. Active CSM &amp; CSPO certs and always seeking to learn more.</p>
-							
-								</div>
-							</div>
-					
-							<div class="row">
-								<div class="col-12 m-t-1">
-									<p><a href="/work/">Take a look at my work ⟶</a></p>
-								</div>
-							</div>
-					
-							<div class="row">
-								<div class="col-12 m-y-1">
-									<p class="m-0">Have a question for me? Let's chat!</p>
-								</div>
-					
-								<div class="col-12">
-									<ul class="landing-contact">
-										<li><a href="mailto:anton.simanov@gmail.com" title="anton.simanov@gmail.com"><i class="fas fa-envelope"></i></a></li>
-										<li><a href="https://www.linkedin.com/in/antonsimanov/" target="_blank" rel="noopener noreferrer" title="Linkedin"><i class="fa fa-linkedin"></i></a></li>
-										<li><a href="https://twitter.com/AntonSimanov" target="_blank" rel="noopener noreferrer" title="Twitter"><i class="fa-brands fa-x-twitter"></i></a></li>
-										<li><a href="https://www.threads.net/@antonsimanov" target="_blank" rel="noopener noreferrer" title="Threads"><i class="fa-brands fa-threads"></i></a></li>
-									</ul>
-								</div>
-							</div>
-					
-						</div>
-					</section> 
-
-					<!-- About Me -->
-					<section class="p-t-1">
-						<div class="container">
-							<div class="row p-t-2">
-
-								<div class="col-xs-12 col-md-4">                
-									<img src="/assets/product/images/404.svg" alt="404" style="width: 100%; height: auto; display: block; margin: 0 auto;">
-								</div>
-
-								<div class="col-xs-12 col-md-8 p-b-1">
-									<p class="m-b-1">
-										I provide comprehensive Webmaster Services, including analytics review, SEO, accessibility audits, and various support roles. Leading technical projects, I enhance team collaboration using Agile and other management practices. My front-end web development expertise ensures the delivery of semantic and accessible assets, specializing in Design System authoring and custom solutions. 
-									</p>
-					
-									<p class="m-0"><a href="/about" title="about">Read more about me ⟶</a>
-									</p>
-								</div>
-
-							</div>
-
-						</div>
-					</section>
-
-				</main>
-				
-				<div class="Aside">
-					
-					<Aside />
-
-				</div>
-
+	<section class="band" aria-labelledby="does">
+		<h2 class="band__label label" id="does">What I do</h2>
+		<div class="band__body trio">
+			<div>
+				<h3>Direction</h3>
+				<p>I work as the lead on the District&rsquo;s web projects: planning the work, assigning and reviewing it, and keeping the standards it is held to. Scrum is the frame.</p>
 			</div>
-
-		<Footer />
-
+			<div>
+				<h3>Systems</h3>
+				<p>I write design systems so the hundredth page costs less than the first: one for the District&rsquo;s sites and applications, and one of my own under everything I make.</p>
+			</div>
+			<div>
+				<h3>Access</h3>
+				<p>A government site answers to everyone. Accessibility, plain structure and speed come first, and the rest is built on them.</p>
+			</div>
 		</div>
-	</body>
-</html>
+	</section>
 
-<style>
-	.landing-contact {
-		list-style-type: none;
-		margin: 0;
-		padding: 0;
-		display: flex;
-		flex-direction: row;
-		justify-content: space-between;
+	<section class="band" aria-labelledby="work">
+		<h2 class="band__label label" id="work">Selected work</h2>
+		<div class="band__body">
+			<ul class="rows">
+				{work.map((item) => (
+					<li>
+						<a class="row" href={item.href}>
+							<span class="row__title">{item.title}</span>
+							<span class="row__meta">{item.meta}</span>
+							<span class="row__text">{item.text}</span>
+						</a>
+					</li>
+				))}
+			</ul>
+			<p class="more"><a href="/work/">All work</a></p>
+		</div>
+	</section>
 
-		li {
-			a {
-				border: none;
+	<section class="band" aria-labelledby="marks">
+		<h2 class="band__label label" id="marks">Identity</h2>
+		<div class="band__body">
+			<ul class="marks">
+				{marks.map((mark) => (
+					<li>
+						<span class="mark" role="img" aria-label={mark.name} style={`--mark: url(/assets/product/images/work/cards/identity/${mark.file}.svg)`}></span>
+					</li>
+				))}
+			</ul>
+			<p class="note">Six of twelve marks drawn between 2011 and 2022. The rest are on the <a href="/work/#identity">Work page</a>.</p>
+		</div>
+	</section>
 
-				&:after {
-					display: none;
-				}
-			}
-		}
-	}
-</style>
+	<section class="band" aria-labelledby="elsewhere">
+		<h2 class="band__label label" id="elsewhere">Elsewhere</h2>
+		<div class="band__body">
+			<ul class="rows">
+				<li>
+					<a class="row" href="https://perceptindex.com">
+						<span class="row__title">Percept Index</span>
+						<span class="row__meta">Writing and illustration</span>
+						<span class="row__text">Where my writing and drawing live now: field notes from a consciousness exploration practice, each written first and then illustrated by hand.</span>
+					</a>
+				</li>
+				<li>
+					<a class="row" href="/blog/">
+						<span class="row__title">Writing, 2013 to 2024</span>
+						<span class="row__meta">Archive</span>
+						<span class="row__text">Posts on front-end work, Scrum, hardware and life. No longer updated, and staying where it is.</span>
+					</a>
+				</li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="band" aria-labelledby="reach">
+		<h2 class="band__label label" id="reach">Reach me</h2>
+		<div class="band__body">
+			<ul class="reach">
+				<li><a href="mailto:anton.simanov@gmail.com">anton.simanov@gmail.com</a></li>
+				<li><a href="https://www.linkedin.com/in/antonsimanov/">LinkedIn</a></li>
+				<li><a href="https://github.com/asimanov">GitHub</a></li>
+			</ul>
+		</div>
+	</section>
+</Site>
