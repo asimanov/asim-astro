@@ -1,0 +1,24 @@
+{
+  // Publishes the built site to Cloudflare as static files. See "Publishing" in the README.
+  "name": "antonsimanov",
+  "compatibility_date": "2026-12-26",
+  "build": {
+    "command": "npm run build"
+  },
+  "assets": {
+    "directory": "./dist/",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  // First publish goes to the project's workers.dev address only, so the
+  // live site is untouched while the new host is checked.
+  "workers_dev": true
+  // Cut-over: remove the old web host's DNS records for antonsimanov.com and
+  // www (leave the mail records), then replace the line above with:
+  //
+  // "workers_dev": false,
+  // "routes": [
+  //   { "pattern": "antonsimanov.com", "custom_domain": true },
+  //   { "pattern": "www.antonsimanov.com", "custom_domain": true }
+  // ]
+}
