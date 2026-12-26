@@ -1,0 +1,52 @@
+---
+import Site from '../layouts/Site.astro';
+---
+
+<Site title="Privacy" description="What this site and Pandect, my personal desktop app, do with data. Short version: almost nothing, and none of it is shared.">
+	<header class="page-head">
+		<h1 class="page-head__title">Privacy</h1>
+		<p class="page-head__lead">Two subjects share this page: this website, and Pandect, a desktop app I built for my own use that signs in to Google. Neither one collects anything about you.</p>
+		<p class="page-head__lead">Last updated <time datetime="2026-12-26">December 26, 2026</time>.</p>
+	</header>
+
+	<section class="band" aria-labelledby="site">
+		<h2 class="band__label label" id="site">This website</h2>
+		<div class="band__body prose prose--page">
+			<p>The site has no accounts, no forms, no comments and no advertising. It sets no cookies.</p>
+			<p>If you pick Light or Dark at the top of a page, your browser remembers that choice in its own storage so the next page matches. The choice stays on your device and is never sent anywhere.</p>
+			<p>The pages, the typefaces and the pictures all come from this domain. The one exception is a handful of old posts in the writing archive that embed a demo from CodePen; opening one of those posts loads that demo from codepen.io.</p>
+			<p>Cloudflare hosts the site. Like any web host it handles each request and can count page views, which it does without cookies and without building a profile of you.</p>
+			<p>If you write to me, I have your email address and what you wrote, and I use them to answer you.</p>
+		</div>
+	</section>
+
+	<section class="band" aria-labelledby="pandect">
+		<h2 class="band__label label" id="pandect">Pandect</h2>
+		<div class="band__body prose prose--page">
+			<p>Pandect is a personal dashboard that runs on my own Windows computer. I am its only user. It is not offered to the public, and nobody else can sign in to it.</p>
+			<h3>What it reads from Google</h3>
+			<p>With my permission, Pandect reads my own records from the Google Health API: sleep, activity and fitness, and health metrics and measurements such as weight, resting heart rate and heart rate variability. Access is read-only. Pandect cannot change or delete anything in a Google account.</p>
+			<h3>What it does with them</h3>
+			<p>It saves the records as files in storage that only I can reach, and draws charts from them on my own screen. That is the whole use.</p>
+			<ul>
+				<li>Pandect has no server. The records are not sent to me, to a company or to anyone else.</li>
+				<li>They are not sold, not shared, and not used for advertising.</li>
+				<li>They are not used to train or improve any AI or machine learning model.</li>
+				<li>No person reads them except me.</li>
+			</ul>
+			<p>The sign-in token Google issues is kept encrypted under my Windows account and is used only to ask Google for those records.</p>
+			<p>Pandect&rsquo;s use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+			<h3>Keeping and removing</h3>
+			<p>The files stay until I delete them. Access can be withdrawn at any time from the Google Account page for <a href="https://myaccount.google.com/connections">third-party connections</a>, after which Pandect can read nothing further.</p>
+		</div>
+	</section>
+
+	<section class="band" aria-labelledby="ask">
+		<h2 class="band__label label" id="ask">Questions</h2>
+		<div class="band__body">
+			<ul class="reach">
+				<li><a href="mailto:anton.simanov@gmail.com">anton.simanov@gmail.com</a></li>
+			</ul>
+		</div>
+	</section>
+</Site>
