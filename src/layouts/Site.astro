@@ -3,17 +3,25 @@
 import '../styles/assets/baseline/dist/baseline.min.css';
 import '../styles/site.css';
 import Logo from '../components/Logo.astro';
-import { AUTHOR_NAME, SITE_DESCRIPTION } from '../consts';
+import { AUTHOR_NAME, SHARE_IMAGE_ALT, SITE_DESCRIPTION } from '../consts';
 
 interface Props {
 	title?: string;
 	description?: string;
 	image?: string;
+	imageAlt?: string;
+	/** Set on a post, so link previews and search treat it as an article with a date. */
+	published?: Date;
+	/** Keeps a page such as the 404 out of search results. */
+	noindex?: boolean;
 }
 
-const { title, description = SITE_DESCRIPTION, image = '/meta.jpg' } = Astro.props;
+const { title, description = SITE_DESCRIPTION, image = '/meta.jpg', imageAlt = SHARE_IMAGE_ALT, published, noindex = false } = Astro.props;
 const pageTitle = title ? `${title} · ${AUTHOR_NAME}` : AUTHOR_NAME;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+// Search results and link previews cut a long description mid-word; cut it at a word here instead.
+const summary =
+	description.length <= 200 ? description : `${description.slice(0, description.lastIndexOf(' ', 199)).replace(/[\s,;:.]+$/, '')}…`;
 const here = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 const nav = [
@@ -33,6 +41,7 @@ const isCurrent = (href: string) => here === href.replace(/\/$/, '') || here.sta
 		<meta name="theme-color" content="#FFFCF0" media="(prefers-color-scheme: light)" />
 		<meta name="theme-color" content="#100F0F" media="(prefers-color-scheme: dark)" />
 		<link rel="icon" type="image/svg+xml" href="/assets/product/images/m-icon.svg" />
+		<link rel="apple-touch-icon" href="/touch-icon.png" />
 		<link rel="preload" href="/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
 		<link rel="preload" href="/fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
 		<link rel="canonical" href={canonicalURL} />
@@ -40,13 +49,32 @@ const isCurrent = (href: string) => here === href.replace(/\/$/, '') || here.sta
 		<meta name="generator" content={Astro.generator} />
 
 		<title>{pageTitle}</title>
-		<meta name="description" content={description} />
+		<meta name="description" content={summary} />
+		{noindex && <meta name="robots" content="noindex" />}
+		<meta name="author" content={AUTHOR_NAME} />
 
-		<meta property="og:type" content="website" />
+		<!-- Link previews. Addresses here must be absolute. The picture is drawn by tools/share-image.mjs. -->
+		<meta property="og:type" content={published ? 'article' : 'website'} />
+		<meta property="og:site_name" content={AUTHOR_NAME} />
+		<meta property="og:locale" content="en_US" />
 		<meta property="og:url" content={canonicalURL} />
-		<meta property="og:title" content={pageTitle} />
-		<meta property="og:description" content={description} />
+		<meta property="og:title" content={title ?? AUTHOR_NAME} />
+		<meta property="og:description" content={summary} />
 		<meta property="og:image" content={new URL(image, Astro.site)} />
+		{image === '/meta.jpg' && (
+			<>
+				<meta property="og:image:type" content="image/jpeg" />
+				<meta property="og:image:width" content="1200" />
+				<meta property="og:image:height" content="630" />
+			</>
+		)}
+		<meta property="og:image:alt" content={imageAlt} />
+		{published && (
+			<>
+				<meta property="article:published_time" content={published.toISOString()} />
+				<meta property="article:author" content={AUTHOR_NAME} />
+			</>
+		)}
 		<meta name="twitter:card" content="summary_large_image" />
 	</head>
 

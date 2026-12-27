@@ -9,7 +9,7 @@ const { title, description, pubDate, updatedDate } = Astro.props;
 const long = (date: Date) => date.toLocaleDateString('en-us', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
 
-<Site title={title} description={description}>
+<Site title={title} description={description} published={pubDate}>
 	<article class="post">
 		<header class="post__head">
 			<p class="label"><a href="/blog/">Writing</a> / <time datetime={pubDate.toISOString()}>{long(pubDate)}</time></p>
