@@ -1,9 +1,10 @@
 {
-  "summary": "Senior Web Specialist leading technical work for a public agency in California’s Central Valley: websites, applications, and the systems behind them. I plan and analyze projects, direct and review the work, and set the design and accessibility standards it is held to. I have spent more than thirteen years in public service, on a base of graphic design and front-end development. My work is now focused on project management, analysis, accessibility and bringing AI tools to the people who can use them.",
+  "summary": "Senior Web Specialist leading technical work for a public agency in California’s Central Valley: websites, applications, and the systems behind them. I plan and analyze projects, direct and review the work, and set the design and accessibility standards it is held to. I have spent more than thirteen years in public service, ten of them on the District’s Outreach and Communications team, on a base of graphic design and front-end development. My work is now focused on project management, analysis, accessibility and bringing AI tools to the people who can use them.",
   "focus": [
     "Project and product leadership",
     "Analysis and planning",
     "Working across departments",
+    "Public and internal communications",
     "Design direction",
     "Accessibility programs",
     "AI tooling for teams",
@@ -33,7 +34,7 @@
       "place": "Fresno, California",
       "start": "Apr 2013",
       "end": "Jul 2023",
-      "summary": "Designed, built and managed public and internal websites and web applications for the District’s outreach and communications work.",
+      "summary": "Part of the District’s Outreach and Communications team. Public outreach and internal communication were the job, and I designed, built and managed the websites and web applications that carried them.",
       "points": [
         "Introduced project management tools and methods to the web work, and trained editors and IT staff on the CMS.",
         "Created and documented the Valley Air Design System, designed to WCAG AA and shared with the District’s developers.",
@@ -127,6 +128,10 @@
     {
       "group": "Leadership and delivery",
       "items": ["Project management", "Scrum", "Analysis and requirements", "Planning and estimating", "AI tooling evaluation and guidance", "Release management", "Status reporting", "Staff training", "Technical writing"]
+    },
+    {
+      "group": "Outreach and communication",
+      "items": ["Public outreach", "Public and internal relations", "Plain-language writing", "Presenting to boards and staff"]
     },
     {
       "group": "Accessibility and standards",
