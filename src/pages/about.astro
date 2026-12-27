@@ -11,7 +11,7 @@ import portrait from '../assets/anton-simanov.jpg';
 			<h1 class="page-head__title">About</h1>
 			<p class="page-head__lead">{about.lead}</p>
 		</div>
-		<Image class="portrait" src={portrait} alt="Anton Simanov, bald with a moustache, in a navy suit and a brown plaid tie" width={220} height={220} densities={[1, 2]} quality={82} loading="eager" />
+		<Image class="portrait" src={portrait} alt="Anton Simanov, bald with a mustache, in a navy suit and a brown plaid tie" width={220} height={220} densities={[1, 2]} quality={82} loading="eager" />
 	</header>
 
 	<section class="band" aria-labelledby="now">
@@ -23,10 +23,17 @@ import portrait from '../assets/anton-simanov.jpg';
 		</div>
 	</section>
 
+	<section class="band" aria-labelledby="how">
+		<h2 class="band__label label" id="how">How I work</h2>
+		<div class="band__body prose prose--page">
+			{about.work.map((text) => <p>{text}</p>)}
+		</div>
+	</section>
+
 	<section class="band" aria-labelledby="story">
 		<h2 class="band__label label" id="story">Background</h2>
 		<div class="band__body prose prose--page">
-			{about.paragraphs.map((text) => <p>{text}</p>)}
+			{about.background.map((text) => <p>{text}</p>)}
 		</div>
 	</section>
 

@@ -1,7 +1,8 @@
 {
-  "summary": "Senior Web Specialist leading web work for a public agency in California’s Central Valley: planning projects, directing and reviewing the work, and setting the design and accessibility standards it is held to. I have spent more than thirteen years in public service, on a base of graphic design and front-end development. My work now is mostly project management, accessibility and bringing AI tools to the people who can use them.",
+  "summary": "Senior Web Specialist leading technical work for a public agency in California’s Central Valley: websites, applications, and the systems behind them. I plan and analyze projects, direct and review the work, and set the design and accessibility standards it is held to. I have spent more than thirteen years in public service, on a base of graphic design and front-end development. My work is now focused on project management, analysis, accessibility and bringing AI tools to the people who can use them.",
   "focus": [
     "Project and product leadership",
+    "Analysis and planning",
     "Working across departments",
     "Design direction",
     "Accessibility programs",
@@ -17,13 +18,13 @@
       "place": "Fresno, California (hybrid)",
       "start": "Jul 2023",
       "end": "Present",
-      "summary": "Working lead for the District’s public websites, content management system and design system: I plan the work, assign it and review it.",
+      "summary": "Working lead for the District’s public websites, content management system and design system: I plan and analyze the work, assign it and review it.",
       "points": [
         "Led the move of valleyair.org from a static site to an enterprise content management system, launched in 2025.",
         "Recruited and trained editors in departments across the agency, so each one maintains its own content.",
         "Planned and ran a major platform upgrade of the content management system in 2026.",
-        "Took on the accessibility program for public documents ahead of the 2027 ADA deadline.",
-        "Brought AI tooling to the ITS department; work on tooling for the wider agency is under way."
+        "Took on the accessibility program for public documents ahead of the ADA deadline.",
+        "Evaluated and recommended AI tooling for the ITS department, brought it in, and wrote guidance on its use for programming; tooling for the wider agency is under way."
       ]
     },
     {
@@ -34,11 +35,11 @@
       "end": "Jul 2023",
       "summary": "Designed, built and managed public and internal websites and web applications for the District’s outreach and communications work.",
       "points": [
+        "Introduced project management tools and methods to the web work, and trained editors and IT staff on the CMS.",
         "Created and documented the Valley Air Design System, designed to WCAG AA and shared with the District’s developers.",
         "Designed and built public pages for the daily air quality forecast, wildfire information, Check Before You Burn and grants.",
         "Designed the public registration for wood-burning devices under Rule 4901 and built its front end.",
-        "Worked with IT on the Valley Air App, the Real-time Air Advisory Network (RAAN) and the AB 617 community site.",
-        "Introduced project management tools and methods to the web work, and trained editors and IT staff on the CMS."
+        "Worked with IT on the Valley Air App, the Real-time Air Advisory Network (RAAN) and the AB 617 community site."
       ]
     },
     {
@@ -125,7 +126,7 @@
   "skills": [
     {
       "group": "Leadership and delivery",
-      "items": ["Project management", "Scrum", "Planning and estimating", "Release management", "Status reporting", "Staff training", "Technical writing"]
+      "items": ["Project management", "Scrum", "Analysis and requirements", "Planning and estimating", "AI tooling evaluation and guidance", "Release management", "Status reporting", "Staff training", "Technical writing"]
     },
     {
       "group": "Accessibility and standards",
@@ -133,7 +134,7 @@
     },
     {
       "group": "Design",
-      "items": ["Design systems", "User experience and interface design", "Site navigation and content structure", "Identity design", "Illustration", "Figma", "Adobe Creative Suite"]
+      "items": ["Design systems", "User experience and interface design", "Site navigation and content structure", "Figma", "Adobe Creative Suite", "Identity design", "Illustration"]
     },
     {
       "group": "Front end and platforms",

@@ -483,7 +483,7 @@ a.row::after {
     margin-top: 20rem;
 }
 
-/* Identity marks, drawn in the text colour through a mask */
+/* Identity marks, drawn in the text color through a mask */
 
 .marks {
     display: grid;
@@ -798,6 +798,11 @@ a.row::after {
     font-size: var(--set-font-size-sm);
     line-height: 1.65;
     text-wrap: pretty;
+}
+
+/* A case note can be linked to from the landing page; leave air above it when it is. */
+.case[id] {
+    scroll-margin-top: 24rem;
 }
 
 .case .more {

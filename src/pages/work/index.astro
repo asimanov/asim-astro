@@ -42,17 +42,17 @@ const marks = [
 ];
 ---
 
-<Site title="Work" description="Case notes from thirteen years of public-sector web work, the design systems underneath it, and twelve identity marks.">
+<Site title="Work" description="Case notes from thirteen years in the public sector: moving an agency’s website to a CMS, a standing accessibility program, AI tools for a government team, and a shared design system.">
 	<header class="page-head">
 		<h1 class="page-head__title">Work</h1>
-		<p class="page-head__lead">Most of what I do is for one public agency, and much of it is internal. These are notes on the parts that can be shown, with the libraries and the identity work beside them.</p>
+		<p class="page-head__lead">Most of what I do is for one public agency, and much of it is internal: planning, analysis, review and training. These are notes on the parts that can be shown, followed by the public sites, the libraries and some older identity work.</p>
 	</header>
 
 	<section class="band" aria-labelledby="notes">
 		<h2 class="band__label label" id="notes">Case notes</h2>
 		<div class="band__body notes">
 			{work.notes.map((note) => (
-				<article class="case">
+				<article class="case" id={note.id}>
 					<p class="label">{note.kind} / {note.years}</p>
 					<h3 class="case__title">{note.title}</h3>
 					<p class="case__text">{note.text}</p>
@@ -103,7 +103,7 @@ const marks = [
 					</li>
 				))}
 			</ul>
-			<p class="note">Twelve marks, 2011 to 2022. The linked ones have a short write-up in the archive.</p>
+			<p class="note">Twelve marks from earlier work, 2011 to 2022. The linked ones have a short write-up in the archive.</p>
 		</div>
 	</section>
 </Site>
