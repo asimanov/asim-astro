@@ -7,5 +7,8 @@
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
-/_astro/*
-  Cache-Control: public, max-age=31536000, immutable
+# No rule for /_astro/*, on purpose. A rule here is matched by path, so it
+# would also mark a "not found" answer under /_astro/ as good for a year, and
+# a browser that once asked for a file too early would keep the miss. Without
+# a rule Cloudflare has the browser check each file against its ETag, which
+# costs one short "not modified" answer.
